@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Issues | Campus Fix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">CF</span>Campus Fix</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="report.html">Report Issue</a>
+        <a href="issues.html" class="active">All Issues</a>
+        <a href="stats.html">Stats</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner">
+      <div class="container">
+        <h1>All issues</h1>
+        <p>Search and filter the issues. Only the admin can change a status or delete an issue.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <!-- SEARCH AND FILTERS: each one runs showAllIssues() when changed -->
+        <!-- ADMIN LOGIN: filled in by script.js (showAdminBar) -->
+        <div class="admin-bar" id="admin-bar"></div>
+
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Search by keyword or location" oninput="showAllIssues()">
+          <select id="filter-category" onchange="showAllIssues()">
+            <option value="All">All categories</option><option>Electrical</option><option>Plumbing</option><option>Internet/Wi-Fi</option><option>Furniture</option><option>Other</option>
+          </select>
+          <select id="filter-status" onchange="showAllIssues()">
+            <option value="All">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option>
+          </select>
+        </div>
+
+        <!-- Cards are created by script.js -->
+        <div class="issue-grid" id="issue-list"></div>
+        <p class="empty" id="empty-message" hidden>No issues match your search. Clear the filters or <a href="report.html">report a new issue</a>.</p>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Campus Fix | Bennett University mini-project (HTML, CSS and JavaScript)</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

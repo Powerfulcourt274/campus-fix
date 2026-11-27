@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report Issue | Campus Fix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">CF</span>Campus Fix</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="report.html" class="active">Report Issue</a>
+        <a href="issues.html">All Issues</a>
+        <a href="stats.html">Stats</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner">
+      <div class="container">
+        <h1>Report an issue</h1>
+        <p>All fields are required. New reports start as Pending.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container report-layout">
+
+        <!-- REPORT FORM: onsubmit runs submitReport() in script.js -->
+        <form class="card form" onsubmit="return submitReport()">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" placeholder="e.g. Riya Sharma">
+              <small class="error" id="name-error"></small>
+            </div>
+            <div class="field">
+              <label for="rollNo">Roll no. or staff ID</label>
+              <input type="text" id="rollNo" placeholder="e.g. S26CSEU0001">
+              <small class="error" id="rollNo-error"></small>
+            </div>
+            <div class="field">
+              <label for="location">Location</label>
+              <!-- The list below gives suggestions while typing -->
+              <input type="text" id="location" list="location-list" placeholder="Start typing, e.g. C4 Hostel">
+              <datalist id="location-list">
+                <option value="Block A"><option value="Block B"><option value="Block P"><option value="Block N">
+                <option value="Library"><option value="Mess">
+                <option value="C1 Hostel"><option value="C2 Hostel"><option value="C3 Hostel"><option value="C4 Hostel">
+                <option value="C5 Hostel"><option value="C6 Hostel"><option value="C7 Hostel"><option value="C8 Hostel">
+                <option value="C9 Hostel"><option value="C10 Hostel"><option value="C11 Hostel">
+              </datalist>
+              <small class="error" id="location-error"></small>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="">Select a category</option><option>Electrical</option><option>Plumbing</option><option>Internet/Wi-Fi</option><option>Furniture</option><option>Other</option>
+              </select>
+              <small class="error" id="category-error"></small>
+            </div>
+            <div class="field">
+              <label for="priority">Priority</label>
+              <select id="priority">
+                <option value="">Select a priority</option><option>Low</option><option>Medium</option><option>High</option>
+              </select>
+              <small class="error" id="priority-error"></small>
+            </div>
+            <div class="field field-full">
+              <label for="description">Issue description</label>
+              <textarea id="description" rows="4" placeholder="What is wrong and where exactly? (minimum 10 characters)"></textarea>
+              <small class="error" id="description-error"></small>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit report</button>
+          <p class="form-message" id="form-message"></p>
+        </form>
+
+        <!-- TIPS beside the form -->
+        <aside class="tips">
+          <img src="images/accommodation.webp" alt="Hostel buildings on the Bennett University campus">
+          <h3>Get it fixed sooner</h3>
+          <ul>
+            <li>Name the exact room, lab or floor.</li>
+            <li>Choose High only if it blocks classes or is a safety risk.</li>
+            <li>Report one problem per form.</li>
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Campus Fix | Bennett University mini-project (HTML, CSS and JavaScript)</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
